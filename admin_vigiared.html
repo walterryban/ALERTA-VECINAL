@@ -99,8 +99,8 @@ button.secondary{background:#e8eff6;color:#173a59}button:disabled{opacity:.5;cur
           <div><label for="manzanaDesc">Descripción (opcional)</label><input id="manzanaDesc" placeholder="Referencia"></div>
         </div>
         <button id="createManzana">Crear manzana</button>
-        <label for="manzanaSelect">Manzana (opcional para domicilios con dirección directa)</label>
-        <select id="manzanaSelect"><option value="">Sin manzana / dirección directa</option></select>
+        <label for="manzanaSelect">Manzana requerida para activar el domicilio con QR</label>
+        <select id="manzanaSelect"><option value="">Seleccioná una manzana</option></select>
       </div>
 
       <div class="panel">
@@ -265,7 +265,7 @@ $('createUnit').onclick=async()=>{
   try{const org=requireUuid($('orgSelect').value,'la organización seleccionada'),barrio=requireUuid($('barrioSelect').value,'el barrio seleccionado'),name=$('unitName').value.trim();
     if(!name)throw new Error('Ingresá el identificador de la unidad.');
     const manzanaSeleccionada=$('manzanaSelect').value;
-    if(!manzanaSeleccionada)throw new Error('Seleccioná la manzana del domicilio. Cada domicilio debe pertenecer a una manzana para poder activarse con su QR.');
+    if(!manzanaSeleccionada)throw new Error('Seleccioná la manzana del domicilio. El flujo actual de activación requiere un QR de manzana.');
     const num=id=>$(id).value.trim()===''?null:Number($(id).value);clearSecret();
     const resultado=await runAction('crear_unidad_en_barrio',{
       p_organizacion_id:org,p_barrio_id:barrio,p_manzana_id:requireUuid(manzanaSeleccionada,'la manzana seleccionada'),
