@@ -153,12 +153,9 @@ async function pollIncomingAlerts(initial=false){
  const result=await rpc('listar_alertas_centro',{p_organizacion_id:org,p_estado:'pendiente',p_limite:100});
  const items=Array.isArray(result?.alertas)?result.alertas:[];
  if(initial){
+  // La consulta inicial solo establece la línea de base: no debe disparar
+  // sirena ni modal por alertas que ya existían antes del ingreso.
   items.forEach(a=>{if(a.id)alertSeenIds.add(String(a.id))});
-  if(items.length){
-   alertQueue.push(...items);
-   const first=alertQueue.shift();
-   if(first)showIncomingAlert(first);
-  }
   return;
  }
  const fresh=items.filter(a=>a.id&&!alertSeenIds.has(String(a.id)));
